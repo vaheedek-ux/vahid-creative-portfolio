@@ -1,5 +1,44 @@
 import React,{useEffect,useRef,useState}from'react';import{ArrowDown,ArrowUpRight,Plus,Volume2,VolumeX,Menu as MenuIcon,X,MoveUpRight}from'lucide-react';import{gsap}from'gsap';import{ScrollTrigger}from'gsap/ScrollTrigger';gsap.registerPlugin(ScrollTrigger);
-const projects=[{n:'01',title:'FORM / FEEL',type:'VISUAL IDENTITY',year:'2026',desc:'A visual language built around shape, rhythm and a confident point of view.',img:'https://images.unsplash.com/photo-1550859492-d5da9d8e45f3?auto=format&fit=crop&w=1400&q=85',className:'wide'},{n:'02',title:'TYPE STUDIES',type:'TYPOGRAPHY',year:'2026',desc:'An ongoing exploration of letterforms, scale and expressive composition.',img:'https://images.unsplash.com/photo-1501472312651-726afe119ff1?auto=format&fit=crop&w=1200&q=85',className:'tall'},{n:'03',title:'AFTER HOURS',type:'DIGITAL ART',year:'2025',desc:'Atmosphere, light and fragments of a world after dark.',img:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85',className:'wide'},{n:'04',title:'OBJECT / SPACE',type:'ART DIRECTION',year:'2025',desc:'A study in material, minimalism and visual tension.',img:'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85',className:'tall'},{n:'05',title:'FRAME BY FRAME',type:'MOTION DESIGN',year:'2025',desc:'A cinematic language for stories that move.',img:'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=85',className:'wide'}];
+const projects=[
+const projects = [
+  {
+    n: '01',
+    title: 'LANDSCAPE STUDY',
+    type: 'PHOTOGRAPHY',
+    year: '2026',
+    desc: 'A visual exploration through landscape and atmosphere.',
+    img: '/images/landscape-photo.png',
+    className: 'wide'
+  },
+  {
+    n: '02',
+    title: 'GREEN TYPOGRAPHY',
+    type: 'TYPOGRAPHY',
+    year: '2026',
+    desc: 'Expressive lettering and experimental visual composition.',
+    img: '/images/typography-green.png',
+    className: 'tall'
+  },
+  {
+    n: '03',
+    title: 'YELLOW TYPOGRAPHY',
+    type: 'TYPOGRAPHY',
+    year: '2026',
+    desc: 'A creative exploration of lettering, colour and form.',
+    img: '/images/typography-yellow.png',
+    className: 'wide'
+  },
+  {
+    n: '04',
+    title: 'WORKSHOP POSTER',
+    type: 'POSTER DESIGN',
+    year: '2026',
+    desc: 'A visual communication piece created for a workshop.',
+    img: '/images/workshop-poster.png',
+    className: 'tall'
+  }
+];
+
 const experiments=[['01','FORM IN MOTION','https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=900&q=85'],['02','CHROMATIC NOISE','https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=85'],['03','SOFT GEOMETRY','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85']];
 function App(){const[loaded,setLoaded]=useState(false),[progress,setProgress]=useState(0),[menu,setMenu]=useState(false),[sound,setSound]=useState(false),[cursor,setCursor]=useState({x:-100,y:-100}),[active,setActive]=useState(0);const cursorRef=useRef(null),heroRef=useRef(null);
 useEffect(()=>{let n=0;const t=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*8));setProgress(n);if(n>=100){clearInterval(t);setTimeout(()=>setLoaded(true),450)}},65);return()=>clearInterval(t)},[]);
