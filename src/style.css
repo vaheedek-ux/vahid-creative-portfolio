@@ -28,3 +28,23 @@
 .project-row:hover .project-image img {
   transform: scale(1.02);
 }
+
+/* REMOVE OLD PROJECT IMAGE SHADE */
+
+.project-image {
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.project-image::before,
+.project-image::after {
+  display: none !important;
+  content: none !important;
+}
+
+.project-image img {
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
