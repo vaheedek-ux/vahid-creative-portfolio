@@ -1,5 +1,4 @@
 import React,{useEffect,useRef,useState}from'react';import{ArrowDown,ArrowUpRight,Plus,Volume2,VolumeX,Menu as MenuIcon,X,MoveUpRight}from'lucide-react';import{gsap}from'gsap';import{ScrollTrigger}from'gsap/ScrollTrigger';gsap.registerPlugin(ScrollTrigger);
-const projects=[
 const projects = [
   {
     n: '01',
