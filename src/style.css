@@ -42,3 +42,10 @@
   display: none !important;
   content: none !important;
 }
+/* SMALLER PHOTOGRAPHY & YELLOW TYPOGRAPHY */
+
+.project-row:nth-child(1) .project-image,
+.project-row:nth-child(3) .project-image {
+  max-width: 75%;
+  margin-inline: auto;
+}
