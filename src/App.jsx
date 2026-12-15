@@ -4,7 +4,7 @@ const projects = [
   {
     n: '01',
     title: 'LANDSCAPE STUDY',
-    type: 'PHOTOGRAPHY',
+   type: 'VISUAL JOURNAL',
     year: '2026',
     desc: 'A visual exploration through landscape and atmosphere.',
     img: '/images/landscape-photo.png',
@@ -13,7 +13,7 @@ const projects = [
   {
     n: '02',
     title: 'WORKSHOP POSTER',
-    type: 'PROGRAMM POSTER',
+   type: 'EVENT / DESIGN',
     year: '2026',
     desc: 'A creative poster design for a special programme.',
     img: '/images/workshop-poster.png',
@@ -22,7 +22,7 @@ const projects = [
   {
     n: '03',
     title: 'YELLOW TYPOGRAPHY',
-    type: 'TYPOGRAPHY',
+    type: 'TYPE EXPERIMENT',
     year: '2026',
     desc: 'A creative exploration of lettering, colour and form.',
     img: '/images/typography-yellow.png',
@@ -31,7 +31,7 @@ const projects = [
   {
     n: '04',
     title: 'GREEN TYPOGRAPHY',
-    type: 'TYPOGRAPHY',
+    type: 'LETTERING STUDY',
     year: '2026',
     desc: 'Expressive lettering and experimental visual composition.',
     img: '/images/typography-green.png',
