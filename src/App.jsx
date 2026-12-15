@@ -12,7 +12,7 @@ const projects = [
   },
   {
     n: '02',
-    title: 'WORKSHOP POSTER',
+    title: 'EVENT / DESIGN',
    type: 'EVENT / DESIGN',
     year: '2026',
     desc: 'A creative poster design for a special programme.',
@@ -21,7 +21,7 @@ const projects = [
   },
   {
     n: '03',
-    title: 'YELLOW TYPOGRAPHY',
+    title: 'TYPE EXPERIMENT',
     type: 'TYPE EXPERIMENT',
     year: '2026',
     desc: 'A creative exploration of lettering, colour and form.',
@@ -30,7 +30,7 @@ const projects = [
   },
   {
     n: '04',
-    title: 'GREEN TYPOGRAPHY',
+    title: 'LETTERING STUDY',
     type: 'LETTERING STUDY',
     year: '2026',
     desc: 'Expressive lettering and experimental visual composition.',
