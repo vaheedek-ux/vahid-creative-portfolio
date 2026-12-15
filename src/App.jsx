@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState}from'react';import{ArrowDown,ArrowUpRight,Plus,Volume2,VolumeX,Menu as MenuIcon,X,MoveUpRight}from'lucide-react';import{gsap}from'gsap';import{ScrollTrigger}from'gsap/ScrollTrigger';gsap.registerPlugin(ScrollTrigger);
+
 const projects = [
   {
     n: '01',
@@ -11,11 +12,11 @@ const projects = [
   },
   {
     n: '02',
-    title: 'GREEN TYPOGRAPHY',
-    type: 'TYPOGRAPHY',
+    title: 'WORKSHOP POSTER',
+    type: 'PROGRAMM POSTER',
     year: '2026',
-    desc: 'Expressive lettering and experimental visual composition.',
-    img: '/images/typography-green.png',
+    desc: 'A creative poster design for a special programme.',
+    img: '/images/workshop-poster.png',
     className: 'tall'
   },
   {
@@ -29,11 +30,11 @@ const projects = [
   },
   {
     n: '04',
-    title: 'WORKSHOP POSTER',
-    type: 'POSTER DESIGN',
+    title: 'GREEN TYPOGRAPHY',
+    type: 'TYPOGRAPHY',
     year: '2026',
-    desc: 'A visual communication piece created for a workshop.',
-    img: '/images/workshop-poster.png',
+    desc: 'Expressive lettering and experimental visual composition.',
+    img: '/images/typography-green.png',
     className: 'tall'
   }
 ];
