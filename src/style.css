@@ -49,3 +49,20 @@
   max-width: 60%;
   margin-inline: auto;
 }
+/* PREMIUM PROJECT HOVER */
+
+.project-row {
+  cursor: pointer;
+}
+
+.project-row::after {
+  content: "↗";
+  display: inline-block;
+  font-size: 24px;
+  margin-top: 12px;
+  transition: transform 0.3s ease;
+}
+
+.project-row:hover::after {
+  transform: translate(6px, -6px);
+}
