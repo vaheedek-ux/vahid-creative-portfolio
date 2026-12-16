@@ -50,7 +50,57 @@ return <><div className={'loader '+(loaded?'loader-out':'')}><div className="loa
 <header className="nav"><a className="brand" href="#home" onClick={e=>{e.preventDefault();go('home')}}>VA<span>®</span></a><div className="nav-center"><span>INDEPENDENT CREATIVE</span><span>KERALA, INDIA · 2026</span></div><div className="nav-actions"><button className="sound" onClick={()=>setSound(!sound)}>{sound?<Volume2 size={14}/>:<VolumeX size={14}/>}<span>{sound?'SOUND ON':'SOUND OFF'}</span></button><button className="menu-button" onClick={()=>setMenu(true)}>MENU <Plus size={16}/></button></div></header>
 {menu&&<div className="menu-overlay"><div className="menu-top"><span>VA® / INDEX</span><button onClick={()=>setMenu(false)}>CLOSE <X size={18}/></button></div><nav>{[['01','HOME'],['02','ABOUT'],['03','WORK'],['04','EXPERIMENTS'],['05','CONTACT']].map(([n,l])=><button key={l} onClick={()=>go(l.toLowerCase())}><small>{n}</small>{l}<ArrowUpRight/></button>)}</nav><div className="menu-foot"><span>INDEPENDENT CREATIVE / VISUAL THINKER</span><span>© 2026 VA®</span></div></div>}
 <main>
-<section className="hero" id="home" ref={heroRef}><div className="hero-grid"/><div className="hero-top"><span className="hero-kicker">INDEPENDENT CREATIVE<br/>/ VISUAL THINKER</span><span className="hero-index">PORTFOLIO INDEX<br/>09° 59' N — 76° 16' E</span></div><div className="hero-title"><div className="hero-line"><span>MUHAMMED</span></div><div className="hero-line second"><span>ABDUL VAHID<span className="hero-star">✳</span></span></div></div><div className="hero-art" aria-label="Abstract artwork"><div className="art-circle"/><div className="art-ring"/><div className="art-cross">✳</div><div className="art-caption">FIG. 001 — FORM / ENERGY</div></div><div className="hero-bottom"><div className="hero-role"><span>DESIGNER. ARTIST.</span><span>VISUAL STORYTELLER.</span><span>DIGITAL CREATOR.</span></div><div className="hero-note">I MAKE VISUALS<br/>THAT MAKE YOU FEEL.</div><button className="scroll-cue" onClick={()=>go('about')}>SCROLL TO EXPLORE <span><ArrowDown size={16}/></span></button></div><div className="hero-side">SELECTED WORKS / 2025—26</div></section>
+<
+<section className="hero hero-v2" id="home" ref={heroRef}>
+  <div className="hero-grid" />
+
+  <div className="hero-v2-top">
+    <span className="hero-kicker">
+      INDEPENDENT CREATIVE<br />
+      / VISUAL THINKER
+    </span>
+    <span className="hero-index">
+      KERALA, INDIA<br />
+      PORTFOLIO — 2026
+    </span>
+  </div>
+
+  <div className="hero-v2-main">
+    <div className="hero-v2-copy">
+      <p className="hero-v2-label">MUHAMMED ABDUL VAHID <span>®</span></p>
+
+      <h1>
+        VISUAL<br />
+        <em>STORIES</em><span className="hero-v2-star">✳</span>
+      </h1>
+
+      <p className="hero-v2-description">
+        I CREATE IDENTITIES, IMAGES<br />
+        AND DIGITAL EXPERIENCES<br />
+        THAT MAKE YOU FEEL.
+      </p>
+
+      <button className="hero-v2-link" onClick={() => go('work')}>
+        EXPLORE SELECTED WORK <ArrowUpRight size={18} />
+      </button>
+    </div>
+
+    <div className="hero-v2-visual">
+      <img src="/images/hero-portrait.png" alt="Muhammed Abdul Vahid" />
+      <span className="hero-v2-image-label">FIG. 001 / THE CREATIVE</span>
+      <span className="hero-v2-image-number">VA®</span>
+    </div>
+  </div>
+
+  <div className="hero-v2-bottom">
+    <span>DESIGNER. ARTIST. DIGITAL CREATOR.</span>
+    <span>FORM / FEELING / FUNCTION</span>
+    <button className="scroll-cue" onClick={() => go('about')}>
+      SCROLL TO EXPLORE <span><ArrowDown size={16} /></span>
+    </button>
+  </div>
+</section>
+</section>
 <section className="about section-pad" id="about"><div className="section-label"><span>01 / THE PERSON</span><span>ABOUT — A POINT OF VIEW</span></div><div className="about-head" data-reveal><p className="eyebrow">A CREATIVE PRACTICE</p><h2>NOT JUST DESIGN.<br/><em>A WAY OF SEEING.</em></h2></div><div className="about-grid"><div className="about-visual"><div className="about-image"><img src="/images/hero-portrait.png" alt="Abstract installation artwork"/></div><div className="about-orbit"><span>IDEAS INTO IMAGES · IDEAS INTO IMAGES ·</span></div><span className="image-index">[ IMAGE / 001 ]</span></div><div className="about-copy" data-reveal><span className="copy-index">HELLO, I'M VAHID —</span><p>I’m a visual artist and multidisciplinary designer exploring the space between <strong>form, feeling and function.</strong></p><p>From identity systems and expressive typography to digital experiences and moving images, I build visual worlds with intention, curiosity and a little bit of the unexpected.</p><p className="muted">GOOD DESIGN DOESN'T JUST LOOK DIFFERENT. IT MAKES YOU LOOK AGAIN.</p><a className="text-link" href="#contact" onClick={e=>{e.preventDefault();go('contact')}}>LET'S CREATE SOMETHING <ArrowUpRight size={16}/></a></div></div></section>
 <section className="work section-pad" id="work"><div className="section-label"><span>02 / SELECTED WORK</span><span>AN ONGOING COLLECTION</span></div><div className="work-heading"><h2 data-reveal>SELECTED<br/><em>MATTERS.</em></h2><p>A selection of visual explorations, identities and digital experiences. Each one a different question, each one a new way to see.</p></div>
 <div className="project-list">
