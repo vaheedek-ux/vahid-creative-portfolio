@@ -42,7 +42,72 @@ const projects = [
 const experiments=[['01','FORM IN MOTION','https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=900&q=85'],['02','CHROMATIC NOISE','https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=85'],['03','SOFT GEOMETRY','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85']];
 function App(){const[loaded,setLoaded]=useState(false),[progress,setProgress]=useState(0),[menu,setMenu]=useState(false),[sound,setSound]=useState(false),[cursor,setCursor]=useState({x:-100,y:-100}),[active,setActive]=useState(0);const cursorRef=useRef(null),heroRef=useRef(null);
 useEffect(()=>{let n=0;const t=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*8));setProgress(n);if(n>=100){clearInterval(t);setTimeout(()=>setLoaded(true),450)}},65);return()=>clearInterval(t)},[]);
-useEffect(()=>{if(!loaded)return;const ctx=gsap.context(()=>{gsap.from('.hero-kicker',{y:20,opacity:0,duration:1,delay:.15}););gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.from(el,{y:55,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));gsap.utils.toArray('.project-row').forEach((el,i)=>gsap.from(el.querySelector('.project-image'),{scale:.88,opacity:0,duration:1.1,scrollTrigger:{trigger:el,start:'top 80%'}}));gsap.to('.about-orbit',{rotation:360,duration:30,repeat:-1,ease:'none'});});return()=>ctx.revert()},[loaded]);
+
+useEffect(() => {
+  if (!loaded) return;
+
+  const ctx = gsap.context(() => {
+    gsap.from('.hero-v2-copy > *', {
+      y: 40,
+      opacity: 0,
+      stagger: 0.15,
+      duration: 1,
+      ease: 'power3.out',
+      delay: 0.2
+    });
+
+    gsap.from('.hero-v2-visual', {
+      x: 50,
+      opacity: 0,
+      duration: 1.2,
+      ease: 'power3.out',
+      delay: 0.3
+    });
+
+    gsap.from('.hero-v2-top > *, .hero-v2-bottom > *', {
+      y: 20,
+      opacity: 0,
+      stagger: 0.12,
+      duration: 0.8,
+      delay: 0.5
+    });
+
+    gsap.utils.toArray('[data-reveal]').forEach(el => {
+      gsap.from(el, {
+        y: 55,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%'
+        }
+      });
+    });
+
+    gsap.utils.toArray('.project-row').forEach(el => {
+      gsap.from(el.querySelector('.project-image'), {
+        scale: 0.88,
+        opacity: 0,
+        duration: 1.1,
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 80%'
+        }
+      });
+    });
+
+    gsap.to('.about-orbit', {
+      rotation: 360,
+      duration: 30,
+      repeat: -1,
+      ease: 'none'
+    });
+  });
+
+  return () => ctx.revert();
+}, [loaded]);
+
 useEffect(()=>{const move=e=>{setCursor({x:e.clientX,y:e.clientY});if(heroRef.current){const r=heroRef.current.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;heroRef.current.style.setProperty('--mx',dx);heroRef.current.style.setProperty('--my',dy)}};window.addEventListener('mousemove',move);return()=>window.removeEventListener('mousemove',move)},[]);
 const go=id=>{setMenu(false);document.getElementById(id)?.scrollIntoView({behavior:'smooth'})};
 return <><div className={'loader '+(loaded?'loader-out':'')}><div className="loader-top"><span>MA VA® / PORTFOLIO</span><span>INDEPENDENT CREATIVE</span></div><div className="loader-center"><div className="loader-mark">V<span>.</span></div><div className="loader-progress"><span>LOADING EXPERIENCE</span><b>{String(progress).padStart(3,'0')}%</b></div><div className="loader-track"><i style={{width:progress+'%'}}/></div></div><div className="loader-bottom"><span>VISUAL SYSTEMS / 2026</span><span>KERALA, INDIA</span></div></div>
