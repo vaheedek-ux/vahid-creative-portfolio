@@ -66,3 +66,11 @@
 .project-row:hover::after {
   transform: translate(6px, -6px);
 }
+.project-row h3 {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.project-row:hover h3 {
+  color: var(--acid);
+  transform: translateX(8px);
+}
