@@ -75,3 +75,168 @@
   transform: translateX(8px);
 }
 
+/* =====================================
+   VAHID — PREMIUM DESIGN UPGRADE 2026
+===================================== */
+
+::selection {
+  background: #b7ff00;
+  color: #050505;
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+
+.nav {
+  backdrop-filter: blur(14px);
+  background: #050505b8;
+  transition: background .3s ease;
+}
+
+.brand {
+  transition: color .3s ease, letter-spacing .3s ease;
+}
+
+.brand:hover {
+  letter-spacing: -.06em;
+}
+
+.nav-center a {
+  transition: color .3s ease;
+}
+
+.nav-center a:hover {
+  color: var(--acid);
+}
+
+.hero-grid {
+  opacity: .22;
+}
+
+.hero-art {
+  animation: artFloat 7s ease-in-out infinite;
+}
+
+.art-circle {
+  box-shadow:
+    0 0 60px #b7ff0030,
+    0 0 130px #b7ff0015;
+}
+
+@keyframes artFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+.section-label {
+  letter-spacing: .16em;
+}
+
+.about-image {
+  border: 1px solid #ffffff20;
+}
+
+.about-orbit {
+  box-shadow: 0 0 35px #b7ff0015;
+}
+
+.work {
+  background:
+    radial-gradient(ellipse at 80% 10%, #171717 0%, transparent 45%),
+    #090909;
+}
+
+.project-row {
+  transition: transform .4s ease;
+}
+
+.project-row:hover {
+  transform: translateY(-5px);
+}
+
+.project-image {
+  border: 1px solid #ffffff20;
+  transition: border-color .4s ease;
+}
+
+.project-row:hover .project-image {
+  border-color: #b7ff0080;
+}
+
+.project-info h3 {
+  transition: color .3s ease, letter-spacing .3s ease;
+}
+
+.project-row:hover .project-info h3 {
+  color: var(--acid);
+  letter-spacing: -.045em;
+}
+
+.project-row::after {
+  color: var(--acid);
+}
+
+.experiment-img {
+  border: 1px solid #05050530;
+}
+
+.experiment-item {
+  transition: transform .4s ease;
+}
+
+.experiment-item:hover {
+  transform: translateY(-8px);
+}
+
+.skill {
+  transition: padding .3s ease, color .3s ease;
+}
+
+.skill:hover b {
+  color: var(--acid);
+}
+
+.contact {
+  background:
+    radial-gradient(ellipse at 70% 60%, #171717 0%, transparent 50%),
+    #090909;
+}
+
+.contact-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-cta svg {
+  transition: transform .3s ease;
+}
+
+.contact-cta:hover svg {
+  transform: translate(5px, -5px);
+}
+
+.socials a {
+  transition: transform .3s ease, color .3s ease;
+}
+
+.socials a:hover {
+  transform: translateY(-3px);
+}
+
+footer {
+  background: #050505;
+}
+
+@media (max-width: 800px) {
+  .hero-art {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art {
+    animation: none;
+  }
+}
+
