@@ -1348,3 +1348,469 @@ h2 em {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==================================
+   VAHID — EDITORIAL REFERENCE HERO
+================================== */
+
+.reference-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  height: 76px;
+  padding: 0 2.2vw;
+  display: grid;
+  grid-template-columns: 20% 20% 20% 20% 20%;
+  align-items: center;
+  border-bottom: 1px solid #ffffff18;
+  background: transparent;
+}
+
+.reference-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.reference-symbol {
+  color: var(--acid);
+  font-size: 22px;
+}
+
+.brand-reg {
+  color: var(--acid);
+  font-size: 9px;
+  align-self: flex-start;
+}
+
+.reference-sound {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font: 10px 'DM Mono';
+  letter-spacing: .1em;
+}
+
+.reference-sound strong {
+  color: #fff;
+  font-weight: 400;
+}
+
+.reference-sound svg {
+  color: var(--acid);
+}
+
+.reference-time,
+.reference-coordinate {
+  font: 9px 'DM Mono';
+  line-height: 1.8;
+  letter-spacing: .1em;
+  color: #777;
+}
+
+.reference-coordinate {
+  padding-left: 12px;
+}
+
+.reference-menu-button {
+  justify-self: end;
+  min-width: 100px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid #ffffff50;
+  background: #ffffff10;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.reference-menu-button:hover {
+  background: var(--acid);
+  border-color: var(--acid);
+  color: #050505;
+}
+
+/* HERO CANVAS */
+
+.reference-hero {
+  height: 100svh;
+  min-height: 700px;
+  max-height: 1100px;
+  padding: 76px 2.2vw 0;
+  position: relative;
+  overflow: hidden;
+  background: #030303;
+  isolation: isolate;
+}
+
+/* VERTICAL EDITORIAL GRID */
+
+.reference-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #ffffff12;
+}
+
+.grid-line-1 { left: 2.2vw; }
+.grid-line-2 { left: 21.5%; }
+.grid-line-3 { left: 51.5%; }
+.grid-line-4 { right: 2.2vw; }
+
+.reference-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(#ffffff18 .6px, transparent .6px);
+  background-size: 4px 4px;
+  opacity: .14;
+}
+
+/* SMALL TECHNICAL DETAILS */
+
+.reference-meta-left {
+  position: absolute;
+  top: 15%;
+  left: 2.2vw;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: #777;
+  font: 9px 'DM Mono';
+  letter-spacing: .12em;
+}
+
+.reference-meta-left span:first-child {
+  color: var(--acid);
+}
+
+.reference-intro {
+  position: absolute;
+  top: 31%;
+  left: 2.2vw;
+  width: 43%;
+  max-width: 560px;
+  color: #888;
+  font-size: clamp(13px, 1.15vw, 17px);
+  line-height: 1.8;
+  letter-spacing: -.02em;
+  z-index: 3;
+}
+
+.reference-intro em {
+  color: #ff6868;
+}
+
+.reference-intro strong {
+  color: var(--acid);
+  font-weight: 700;
+}
+
+/* PORTRAIT */
+
+.reference-portrait {
+  position: absolute;
+  top: 15%;
+  right: 17%;
+  width: 30%;
+  height: 83%;
+  max-height: 760px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  z-index: 1;
+}
+
+.reference-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    #030303a8 100%
+  );
+}
+
+.reference-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) contrast(1.15) brightness(.78);
+  mix-blend-mode: screen;
+  transition: filter .6s, transform 1s;
+}
+
+.reference-portrait:hover img {
+  filter: grayscale(.6) contrast(1.1) brightness(.95);
+  transform: scale(1.035);
+}
+
+.reference-portrait .portrait-caption {
+  bottom: 20px;
+  left: 20px;
+  color: #ddd;
+  font-size: 8px;
+}
+
+.reference-portrait .portrait-mark {
+  top: 20px;
+  right: 20px;
+}
+
+/* ROLE LABEL */
+
+.reference-role {
+  position: absolute;
+  bottom: 31%;
+  left: 2.2vw;
+  z-index: 4;
+  background: var(--acid);
+  color: #050505;
+  padding: 10px 15px;
+  font: 10px 'DM Mono';
+  letter-spacing: .13em;
+  font-weight: 500;
+}
+
+/* GIANT NAME */
+
+.reference-title {
+  position: absolute;
+  z-index: 3;
+  left: 2.2vw;
+  bottom: 5%;
+  display: flex;
+  flex-direction: column;
+  width: 75%;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(65px, 10.5vw, 155px);
+  font-weight: 300;
+  line-height: .83;
+  letter-spacing: -.085em;
+  color: #f5f5f5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.reference-title > span {
+  display: block;
+}
+
+.reference-title .hero-title-second {
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.reference-title .hero-title-second > i {
+  color: #f5f5f5;
+  font-style: normal;
+}
+
+.reference-title .hero-star {
+  color: var(--acid);
+  font-size: .17em;
+  vertical-align: top;
+  margin-left: .2em;
+}
+
+/* LOWER INFORMATION */
+
+.reference-bottom-left {
+  position: absolute;
+  left: 2.2vw;
+  bottom: 2%;
+  display: flex;
+  gap: 25px;
+  color: #777;
+  font: 8px 'DM Mono';
+  letter-spacing: .12em;
+  z-index: 4;
+}
+
+.reference-side {
+  position: absolute;
+  right: 2.2vw;
+  top: 46%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px;
+  writing-mode: vertical-rl;
+  color: #777;
+  font: 8px 'DM Mono';
+  letter-spacing: .15em;
+  z-index: 4;
+}
+
+.reference-scroll {
+  position: absolute;
+  right: 2.2vw;
+  bottom: 5%;
+  color: #aaa;
+  font: 8px 'DM Mono';
+  z-index: 5;
+}
+
+.reference-scroll svg {
+  color: var(--acid);
+}
+
+.reference-corner {
+  position: absolute;
+  right: 2.2vw;
+  bottom: 2%;
+  color: #666;
+  font: 8px 'DM Mono';
+}
+
+/* MENU ABOVE HERO */
+
+.menu-overlay {
+  z-index: 100;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .reference-nav {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .reference-time,
+  .reference-coordinate {
+    display: none;
+  }
+
+  .reference-portrait {
+    right: 12%;
+    width: 38%;
+  }
+
+  .reference-title {
+    font-size: 11vw;
+  }
+
+  .reference-intro {
+    width: 48%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .reference-nav {
+    height: 65px;
+    padding: 0 5vw;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .reference-brand {
+    font-size: 12px;
+  }
+
+  .reference-sound {
+    justify-self: center;
+    font-size: 0;
+  }
+
+  .reference-menu-button {
+    min-width: 75px;
+    height: 38px;
+    font-size: 9px;
+  }
+
+  .reference-hero {
+    min-height: 750px;
+    height: 100svh;
+    padding: 65px 5vw 0;
+  }
+
+  .grid-line-1 { left: 5vw; }
+  .grid-line-2 { left: 30%; }
+  .grid-line-3 { left: 70%; }
+  .grid-line-4 { right: 5vw; }
+
+  .reference-meta-left {
+    top: 13%;
+    left: 5vw;
+    font-size: 7px;
+    gap: 9px;
+  }
+
+  .reference-intro {
+    top: 23%;
+    left: 5vw;
+    width: 85%;
+    max-width: 340px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .reference-portrait {
+    top: 34%;
+    right: 10%;
+    width: 57%;
+    height: 50%;
+    opacity: .85;
+  }
+
+  .reference-role {
+    left: 5vw;
+    bottom: 31%;
+    font-size: 8px;
+    padding: 9px 10px;
+  }
+
+  .reference-title {
+    left: 5vw;
+    bottom: 9%;
+    width: 95%;
+    font-size: 12.5vw;
+    line-height: .9;
+    white-space: normal;
+  }
+
+  .reference-title .hero-title-second {
+    font-size: 11.5vw;
+  }
+
+  .reference-bottom-left {
+    left: 5vw;
+    bottom: 3%;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 7px;
+  }
+
+  .reference-side,
+  .reference-scroll,
+  .reference-corner {
+    display: none;
+  }
+}
