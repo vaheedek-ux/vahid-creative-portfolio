@@ -204,30 +204,35 @@ function App() {
         </div>
       </div>
 
-      {/* NAVIGATION */}
-      <header className="nav">
-        <a className="brand" href="#home" onClick={(e) => {
+   
+      {/* EDITORIAL NAVIGATION */}
+      <header className="reference-nav">
+        <a className="reference-brand" href="#home" onClick={(e) => {
           e.preventDefault();
           go('home');
         }}>
-          VAHID<span>®</span>
+          <span className="reference-symbol">△</span>
+          VAHID<span className="brand-reg">®</span>
         </a>
 
-        <div className="nav-center">
-          <span>INDEPENDENT CREATIVE</span>
-          <span>KERALA, INDIA</span>
+        <button className="reference-sound" onClick={() => setSound(!sound)}>
+          SOUND — <strong>{sound ? 'ON' : 'OFF'}</strong>
+          {sound ? <Volume2 size={14} /> : <VolumeX size={14} />}
+        </button>
+
+        <div className="reference-time">
+          KERALA, INDIA<br />
+          INDEPENDENT CREATIVE
         </div>
 
-        <div className="nav-actions">
-          <button className="sound-button" onClick={() => setSound(!sound)}>
-            {sound ? <Volume2 size={15} /> : <VolumeX size={15} />}
-            {sound ? 'SOUND ON' : 'SOUND OFF'}
-          </button>
-
-          <button className="menu-button" onClick={() => setMenu(true)}>
-            MENU <Plus size={18} />
-          </button>
+        <div className="reference-coordinate">
+          VISUAL ARTIST<br />
+          GRAPHIC DESIGNER
         </div>
+
+        <button className="reference-menu-button" onClick={() => setMenu(true)}>
+          MENU <Plus size={16} />
+        </button>
       </header>
 
       {/* FULLSCREEN MENU */}
@@ -263,58 +268,68 @@ function App() {
       </div>
 
       <main>
-        {/* HERO */}
-        <section className="hero-new" id="home" ref={heroRef}>
-          <div className="hero-background-grid" />
+        {/* NEW CINEMATIC HERO */}
+        <section className="hero-new reference-hero" id="home" ref={heroRef}>
 
-          <div className="hero-top">
-            <span className="hero-kicker">
-              INDEPENDENT CREATIVE<br />
-              VISUAL THINKER / 2026
+          <div className="reference-grid">
+            <span className="grid-line grid-line-1" />
+            <span className="grid-line grid-line-2" />
+            <span className="grid-line grid-line-3" />
+            <span className="grid-line grid-line-4" />
+          </div>
+
+          <div className="reference-meta-left">
+            <span>01 — PORTFOLIO</span>
+            <span>2026</span>
+            <span>VAHID / INDIA</span>
+          </div>
+
+          <div className="reference-intro">
+            I'm a multidisciplinary creative passionate about
+            <em> visual art </em> and
+            <strong> design.</strong> I explore ideas through
+            imagery, typography and digital experiences.
+          </div>
+
+          <div className="hero-portrait-wrap reference-portrait">
+            <img
+              src="/images/hero-portrait.png"
+              alt="Muhammed Abdul Vahid"
+            />
+            <span className="portrait-caption">
+              MUHAMMED ABDUL VAHID / 001
             </span>
+            <span className="portrait-mark">VA®</span>
+          </div>
 
-            <span className="hero-location">
-              KERALA, INDIA<br />
-              AVAILABLE WORLDWIDE ↗
+          <div className="reference-role">
+            VISUAL ARTIST / DESIGNER
+          </div>
+
+          <div className="hero-title reference-title">
+            <span>MUHAMMED</span>
+            <span className="hero-title-second">
+              ABDUL VAHID<span className="hero-star">✳</span>
             </span>
           </div>
 
-          <div className="hero-main">
-            <div className="hero-title">
-              <span>MUHAMMED</span>
-              <span className="hero-title-second">
-                <i>ABDUL</i> VAHID<span className="hero-star">✳</span>
-              </span>
-            </div>
-
-            <div className="hero-portrait-wrap">
-              <img
-                src="/images/hero-portrait.png"
-                alt="Muhammed Abdul Vahid"
-              />
-              <span className="portrait-caption">FIG 001 — THE CREATIVE</span>
-              <span className="portrait-mark">VA®</span>
-            </div>
+          <div className="reference-bottom-left">
+            <span>KERALA, INDIA</span>
+            <span>GRAPHIC DESIGN / UI UX / VIDEO</span>
           </div>
 
-          <div className="hero-bottom">
-            <p>
-              VISUAL ARTIST / GRAPHIC DESIGNER<br />
-              UI UX DESIGNER / VIDEO EDITOR
-            </p>
-
-            <span className="hero-bottom-note">
-              I CREATE VISUAL EXPERIENCES<br />
-              THAT MAKE YOU FEEL.
-            </span>
-
-            <button className="hero-scroll" onClick={() => go('about')}>
-              SCROLL TO EXPLORE <ArrowDown size={17} />
-            </button>
+          <div className="reference-side">
+            <span>CREATIVE PORTFOLIO</span>
+            <span>SCROLL DOWN ↓</span>
           </div>
 
-          <span className="hero-side-text">FORM / FEELING / FUNCTION</span>
+          <button className="hero-scroll reference-scroll" onClick={() => go('about')}>
+            EXPLORE <ArrowDown size={16} />
+          </button>
+
+          <span className="reference-corner">© VAHID 2026</span>
         </section>
+
 
         {/* ABOUT */}
         <section className="about-new section-pad" id="about">
