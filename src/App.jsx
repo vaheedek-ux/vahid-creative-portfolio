@@ -50,7 +50,6 @@ return <><div className={'loader '+(loaded?'loader-out':'')}><div className="loa
 <header className="nav"><a className="brand" href="#home" onClick={e=>{e.preventDefault();go('home')}}>VA<span>®</span></a><div className="nav-center"><span>INDEPENDENT CREATIVE</span><span>KERALA, INDIA · 2026</span></div><div className="nav-actions"><button className="sound" onClick={()=>setSound(!sound)}>{sound?<Volume2 size={14}/>:<VolumeX size={14}/>}<span>{sound?'SOUND ON':'SOUND OFF'}</span></button><button className="menu-button" onClick={()=>setMenu(true)}>MENU <Plus size={16}/></button></div></header>
 {menu&&<div className="menu-overlay"><div className="menu-top"><span>VA® / INDEX</span><button onClick={()=>setMenu(false)}>CLOSE <X size={18}/></button></div><nav>{[['01','HOME'],['02','ABOUT'],['03','WORK'],['04','EXPERIMENTS'],['05','CONTACT']].map(([n,l])=><button key={l} onClick={()=>go(l.toLowerCase())}><small>{n}</small>{l}<ArrowUpRight/></button>)}</nav><div className="menu-foot"><span>INDEPENDENT CREATIVE / VISUAL THINKER</span><span>© 2026 VA®</span></div></div>}
 <main>
-<
 <section className="hero hero-v2" id="home" ref={heroRef}>
   <div className="hero-grid" />
 
