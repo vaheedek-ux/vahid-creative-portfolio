@@ -3033,3 +3033,59 @@ h2 em {
   box-shadow: none !important;
   background: transparent !important;
 }
+
+/* HERO GLITCH RESTORE — SUBTLE VERSION */
+
+.reference-portrait {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.reference-portrait img {
+  animation: vahid-glitch 5s infinite !important;
+  will-change: transform, filter;
+}
+
+.reference-portrait::before,
+.reference-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: url("/images/hero-portrait.png") center top / contain no-repeat;
+  opacity: 0;
+}
+
+.reference-portrait::before {
+  filter: grayscale(1) sepia(1) hue-rotate(150deg);
+  mix-blend-mode: screen;
+  animation: vahid-rgb 5s infinite;
+}
+
+.reference-portrait::after {
+  filter: grayscale(1) sepia(1) hue-rotate(290deg);
+  mix-blend-mode: screen;
+  animation: vahid-rgb-reverse 5s infinite;
+}
+
+@keyframes vahid-glitch {
+  0%, 89%, 93%, 100% { transform: translateX(0); }
+  90% { transform: translateX(-2px); }
+  91% { transform: translateX(2px); }
+  92% { transform: translateX(0); }
+}
+
+@keyframes vahid-rgb {
+  0%, 89%, 93%, 100% { opacity: 0; transform: translateX(0); }
+  90% { opacity: .25; transform: translateX(-3px); }
+  91% { opacity: 0; }
+  92% { opacity: .18; transform: translateX(-2px); }
+}
+
+@keyframes vahid-rgb-reverse {
+  0%, 89%, 93%, 100% { opacity: 0; transform: translateX(0); }
+  90% { opacity: 0; }
+  91% { opacity: .22; transform: translateX(3px); }
+  92% { opacity: 0; }
+}
