@@ -1862,3 +1862,143 @@ h2 em {
     bottom: 9%;
   }
 }
+
+/* VAHID — CINEMATIC RGB GLITCH EFFECT */
+
+.reference-portrait {
+  isolation: isolate;
+  overflow: hidden;
+  position: absolute;
+}
+
+/* RGB GLITCH LAYERS */
+.reference-portrait::before,
+.reference-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: url('/images/hero-portrait.png');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: contain;
+  opacity: 0;
+}
+
+.reference-portrait::before {
+  filter: grayscale(1) sepia(1) hue-rotate(155deg) saturate(5);
+  mix-blend-mode: screen;
+  animation: glitch-cyan 4.5s infinite;
+}
+
+.reference-portrait::after {
+  filter: grayscale(1) sepia(1) hue-rotate(285deg) saturate(5);
+  mix-blend-mode: screen;
+  animation: glitch-red 4.5s infinite;
+}
+
+/* ORIGINAL IMAGE */
+.reference-portrait img {
+  animation: portrait-glitch 4.5s infinite;
+  will-change: transform, filter;
+}
+
+/* SCANLINES */
+.reference-portrait {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    #ffffff12 4px
+  );
+  background-size: 100% 5px;
+}
+
+/* CYAN CHANNEL */
+@keyframes glitch-cyan {
+  0%, 88%, 90%, 94%, 100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  89% {
+    opacity: .65;
+    transform: translateX(-7px);
+    clip-path: inset(20% 0 60% 0);
+  }
+
+  91% {
+    opacity: .5;
+    transform: translateX(5px);
+    clip-path: inset(55% 0 30% 0);
+  }
+
+  93% {
+    opacity: .7;
+    transform: translateX(-4px);
+    clip-path: inset(75% 0 12% 0);
+  }
+}
+
+/* RED CHANNEL */
+@keyframes glitch-red {
+  0%, 87%, 91%, 95%, 100% {
+    opacity: 0;
+    transform: translateX(0);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  88% {
+    opacity: .6;
+    transform: translateX(6px);
+    clip-path: inset(35% 0 45% 0);
+  }
+
+  92% {
+    opacity: .7;
+    transform: translateX(-6px);
+    clip-path: inset(65% 0 22% 0);
+  }
+
+  94% {
+    opacity: .5;
+    transform: translateX(4px);
+    clip-path: inset(12% 0 75% 0);
+  }
+}
+
+/* IMAGE DIGITAL DISTORTION */
+@keyframes portrait-glitch {
+  0%, 87%, 91%, 95%, 100% {
+    transform: translate(0);
+    filter: grayscale(1) contrast(1.08) brightness(.82);
+  }
+
+  88% {
+    transform: translate(3px, -1px) skewX(1deg);
+    filter: grayscale(1) contrast(1.5) brightness(1.1);
+  }
+
+  89% {
+    transform: translate(-3px, 1px);
+  }
+
+  92% {
+    transform: translate(2px, 0) skewX(-1deg);
+    filter: grayscale(1) contrast(1.7) brightness(.9);
+  }
+
+  94% {
+    transform: translate(-1px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-portrait img,
+  .reference-portrait::before,
+  .reference-portrait::after {
+    animation: none;
+  }
+}
