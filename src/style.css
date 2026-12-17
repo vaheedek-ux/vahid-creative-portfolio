@@ -2987,16 +2987,26 @@ h2 em {
   outline: none !important;
   box-shadow: none !important;
 }
-.project-topline {
-  width: 100%;
-  max-width: 100%;
-  border-top: 1px solid #444 !important;
-  border-bottom: none !important;
-  margin: 0 0 12px;
-  padding: 12px 0;
+.project-card {
+  width: auto !important;
 }
 
-.project-card {
-  width: 100%;
-  min-width: 0;
+.project-card-1 {
+  width: 72% !important;
+  margin-left: 4%;
+}
+
+.project-card-2,
+.project-card-3 {
+  width: 90% !important;
+}
+
+.project-card-4 {
+  width: 75% !important;
+  justify-self: center;
+}
+
+.project-topline {
+  width: 100% !important;
+  border-top: 1px solid #444 !important;
 }
