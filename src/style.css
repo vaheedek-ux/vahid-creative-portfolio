@@ -3089,3 +3089,358 @@ h2 em {
   91% { opacity: .22; transform: translateX(3px); }
   92% { opacity: 0; }
 }
+
+/* =================================
+   CREATIVE PLAYGROUND — NEW DESIGN
+================================= */
+
+.playground-new {
+  position: relative;
+  overflow: hidden;
+  background: #050505;
+  color: #f2f2f0;
+  isolation: isolate;
+}
+
+.playground-new::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  right: -250px;
+  top: 15%;
+  background: radial-gradient(circle, #b7ff0014, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.playground-new .section-label {
+  color: #888;
+  border-color: #282828;
+}
+
+.playground-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  padding: 80px 0 90px;
+}
+
+.playground-heading h2 {
+  margin: 0;
+  font-size: clamp(55px, 9vw, 125px);
+  line-height: .85;
+  letter-spacing: -.09em;
+  font-weight: 800;
+}
+
+.playground-heading h2 em {
+  color: var(--acid);
+  font-style: normal;
+}
+
+.playground-heading p {
+  max-width: 260px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 5px;
+}
+
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.play-card {
+  min-width: 0;
+  border: 1px solid #292929;
+  background: #0b0b0b;
+  padding: 15px;
+  transition: border-color .4s, transform .4s;
+}
+
+.play-card:hover {
+  border-color: #b7ff0070;
+  transform: translateY(-5px);
+}
+
+.play-card-label,
+.play-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 8px 'DM Mono', monospace;
+  color: #777;
+}
+
+.play-card-label {
+  padding: 5px 0 15px;
+}
+
+.play-card-footer {
+  padding-top: 16px;
+  border-top: 1px solid #292929;
+}
+
+.play-card-footer b {
+  color: #f2f2f0;
+  font-weight: 500;
+}
+
+.play-card-footer span {
+  text-align: right;
+}
+
+/* INTERACTIVE PLAYGROUND */
+
+.interactive-stage {
+  height: 330px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+    #101010;
+  background-size: 35px 35px;
+}
+
+.interactive-stage h3 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(35px, 4vw, 58px);
+  line-height: .85;
+  letter-spacing: -.09em;
+  text-align: center;
+  margin: 0;
+  transition: transform .4s, text-shadow .4s;
+}
+
+.interactive-stage h3 span {
+  color: var(--acid);
+}
+
+.play-interactive:hover .interactive-stage h3 {
+  transform: scale(1.06) skew(-3deg);
+  text-shadow: 3px 0 #b7ff0080, -3px 0 #ffffff40;
+}
+
+.interactive-orb {
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9ff8a, #b7ff00 35%, #385000 75%);
+  filter: blur(1px);
+  opacity: .55;
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.play-interactive:hover .interactive-orb {
+  transform: translate(45px, -35px) scale(1.25);
+}
+
+.interactive-cross {
+  position: absolute;
+  right: 22px;
+  top: 20px;
+  color: var(--acid);
+  font-size: 24px;
+  animation: playground-spin 12s linear infinite;
+}
+
+.stage-coordinates {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  font: 8px 'DM Mono';
+  color: #777;
+}
+
+/* TYPOGRAPHY LAB */
+
+.type-stage {
+  height: 330px;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #151515;
+}
+
+.type-small {
+  font: 8px 'DM Mono';
+  letter-spacing: .15em;
+  color: #888;
+}
+
+.kinetic-type {
+  font-size: clamp(45px, 5vw, 76px);
+  line-height: .82;
+  letter-spacing: -.1em;
+  margin: 25px 0;
+  font-weight: 900;
+  transition: transform .4s, filter .4s;
+}
+
+.kinetic-type span {
+  color: var(--acid);
+  display: inline-block;
+  transition: transform .4s;
+}
+
+.play-type:hover .kinetic-type {
+  transform: skew(-5deg) scale(1.04);
+  filter: drop-shadow(4px 0 #b7ff0080);
+}
+
+.play-type:hover .kinetic-type span {
+  transform: translateX(7px);
+}
+
+.type-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 7px 'DM Mono';
+  color: #777;
+}
+
+/* 3D MOTION EXPERIENCE */
+
+.motion-stage {
+  height: 330px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 800px;
+  background: radial-gradient(circle, #1c2510, #0b0b0b 70%);
+}
+
+.motion-object {
+  position: relative;
+  width: 85px;
+  height: 85px;
+  transform-style: preserve-3d;
+  animation: playground-cube 9s linear infinite;
+}
+
+.motion-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d6ff6b;
+  background: linear-gradient(135deg, #b7ff0050, #b7ff0008);
+  box-shadow: inset 0 0 25px #b7ff0020;
+  backface-visibility: visible;
+}
+
+.face-front { transform: translateZ(42.5px); }
+.face-back { transform: rotateY(180deg) translateZ(42.5px); }
+.face-left { transform: rotateY(-90deg) translateZ(42.5px); }
+.face-right { transform: rotateY(90deg) translateZ(42.5px); }
+.face-top { transform: rotateX(90deg) translateZ(42.5px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(42.5px); }
+
+.motion-orbit {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid #b7ff0050;
+  border-radius: 50%;
+}
+
+.orbit-one {
+  transform: rotateX(65deg);
+  animation: playground-spin 12s linear infinite;
+}
+
+.orbit-two {
+  width: 220px;
+  height: 220px;
+  transform: rotateY(65deg);
+  animation: playground-spin 16s linear infinite reverse;
+}
+
+.motion-caption {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  font: 8px 'DM Mono';
+  color: var(--acid);
+}
+
+.playground-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #292929;
+  margin-top: 90px;
+  padding-top: 18px;
+  font: 9px 'DM Mono';
+  color: #888;
+}
+
+.playground-bottom span:last-child {
+  color: var(--acid);
+  font-size: 22px;
+}
+
+@keyframes playground-cube {
+  from { transform: rotateX(-25deg) rotateY(0deg) rotateZ(0deg); }
+  to { transform: rotateX(335deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+@keyframes playground-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .playground-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .playground-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .playground-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .playground-heading {
+    padding: 55px 0;
+  }
+
+  .interactive-stage,
+  .type-stage,
+  .motion-stage {
+    height: 290px;
+  }
+
+  .playground-bottom {
+    margin-top: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-object,
+  .motion-orbit,
+  .interactive-cross {
+    animation: none;
+  }
+}
