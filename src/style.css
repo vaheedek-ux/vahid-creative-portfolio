@@ -2987,3 +2987,16 @@ h2 em {
   outline: none !important;
   box-shadow: none !important;
 }
+.project-topline {
+  width: 100%;
+  max-width: 100%;
+  border-top: 1px solid #444 !important;
+  border-bottom: none !important;
+  margin: 0 0 12px;
+  padding: 12px 0;
+}
+
+.project-card {
+  width: 100%;
+  min-width: 0;
+}
