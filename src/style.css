@@ -2002,3 +2002,39 @@ h2 em {
     animation: none;
   }
 }
+
+/* PERMANENT RGB GLITCH EFFECT */
+
+.reference-portrait img {
+  animation: none !important;
+  filter: grayscale(1) contrast(1.2) brightness(.85);
+}
+
+.reference-portrait::before {
+  animation: none !important;
+  opacity: .22 !important;
+  transform: translateX(-4px);
+  clip-path: none !important;
+}
+
+.reference-portrait::after {
+  animation: none !important;
+  opacity: .20 !important;
+  transform: translateX(4px);
+  clip-path: none !important;
+}
+
+/* CONSTANT DIGITAL SCANLINES */
+.reference-portrait {
+  isolation: isolate;
+}
+
+.reference-portrait::after {
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-portrait img {
+    animation: none !important;
+  }
+}
