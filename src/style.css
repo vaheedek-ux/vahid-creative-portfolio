@@ -3010,3 +3010,17 @@ h2 em {
   width: 100% !important;
   border-top: 1px solid #444 !important;
 }
+.project-topline {
+  border: none !important;
+  position: relative;
+}
+
+.project-topline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52%;
+  border-top: 1px solid #444;
+}
