@@ -2977,3 +2977,13 @@ h2 em {
 .project-card:hover .project-visual {
   border-color: transparent !important;
 }
+.project-topline {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.project-visual {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
