@@ -3024,3 +3024,12 @@ h2 em {
   width: 52%;
   border-top: 1px solid #444;
 }
+.work-new {
+  background: #080808 !important;
+  box-shadow: none !important;
+}
+
+.project-visual {
+  box-shadow: none !important;
+  background: transparent !important;
+}
