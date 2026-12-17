@@ -2003,38 +2003,162 @@ h2 em {
   }
 }
 
-/* PERMANENT RGB GLITCH EFFECT */
 
+/* =====================================
+   VAHID — FULL TIME HEAVY GLITCH
+===================================== */
+
+.reference-portrait {
+  isolation: isolate;
+  overflow: hidden;
+  position: absolute;
+}
+
+/* ORIGINAL PORTRAIT */
 .reference-portrait img {
-  animation: none !important;
-  filter: grayscale(1) contrast(1.2) brightness(.85);
+  position: relative;
+  z-index: 1;
+  animation: main-distortion 1.1s steps(2, end) infinite !important;
+  filter: grayscale(1) contrast(1.4) brightness(.85);
+  will-change: transform, filter;
+}
+
+/* RGB CHANNELS */
+.reference-portrait::before,
+.reference-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url('/images/hero-portrait.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center top;
+  opacity: .45;
 }
 
 .reference-portrait::before {
-  animation: none !important;
-  opacity: .22 !important;
-  transform: translateX(-4px);
-  clip-path: none !important;
-}
-
-.reference-portrait::after {
-  animation: none !important;
-  opacity: .20 !important;
-  transform: translateX(4px);
-  clip-path: none !important;
-}
-
-/* CONSTANT DIGITAL SCANLINES */
-.reference-portrait {
-  isolation: isolate;
-}
-
-.reference-portrait::after {
+  filter: grayscale(1) sepia(1) hue-rotate(150deg) saturate(8);
   mix-blend-mode: screen;
+  animation: cyan-glitch .65s steps(2, end) infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reference-portrait img {
-    animation: none !important;
+.reference-portrait::after {
+  filter: grayscale(1) sepia(1) hue-rotate(285deg) saturate(8);
+  mix-blend-mode: screen;
+  animation: red-glitch .8s steps(2, end) infinite;
+}
+
+/* CONSTANT MOVING SCANLINES */
+.reference-portrait {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    #ffffff35 3px,
+    transparent 4px
+  );
+  background-size: 100% 5px;
+  animation: scan-move .12s linear infinite;
+}
+
+/* MAIN IMAGE DISTORTION */
+@keyframes main-distortion {
+  0% {
+    transform: translate(0);
+    filter: grayscale(1) contrast(1.4) brightness(.85);
   }
+  15% {
+    transform: translate(-3px, 1px) skewX(1deg);
+  }
+  30% {
+    transform: translate(3px, -1px);
+    filter: grayscale(1) contrast(1.8) brightness(1.1);
+  }
+  45% {
+    transform: translate(-2px, 0) skewX(-2deg);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  75% {
+    transform: translate(-4px, -1px);
+    filter: grayscale(1) contrast(1.7) brightness(.7);
+  }
+  90% {
+    transform: translate(3px, 0);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+/* CYAN GLITCH */
+@keyframes cyan-glitch {
+  0% {
+    opacity: .5;
+    transform: translateX(-6px);
+    clip-path: inset(0 0 75% 0);
+  }
+  20% {
+    opacity: .8;
+    transform: translateX(7px);
+    clip-path: inset(15% 0 55% 0);
+  }
+  40% {
+    opacity: .5;
+    transform: translateX(-8px);
+    clip-path: inset(40% 0 35% 0);
+  }
+  60% {
+    opacity: .9;
+    transform: translateX(5px);
+    clip-path: inset(65% 0 15% 0);
+  }
+  80% {
+    opacity: .6;
+    transform: translateX(-5px);
+    clip-path: inset(80% 0 5% 0);
+  }
+  100% {
+    opacity: .5;
+    transform: translateX(-6px);
+    clip-path: inset(0 0 75% 0);
+  }
+}
+
+/* RED GLITCH */
+@keyframes red-glitch {
+  0% {
+    opacity: .6;
+    transform: translateX(6px);
+    clip-path: inset(20% 0 60% 0);
+  }
+  25% {
+    opacity: .9;
+    transform: translateX(-7px);
+    clip-path: inset(45% 0 35% 0);
+  }
+  50% {
+    opacity: .5;
+    transform: translateX(8px);
+    clip-path: inset(70% 0 10% 0);
+  }
+  75% {
+    opacity: .8;
+    transform: translateX(-5px);
+    clip-path: inset(5% 0 75% 0);
+  }
+  100% {
+    opacity: .6;
+    transform: translateX(6px);
+    clip-path: inset(20% 0 60% 0);
+  }
+}
+
+/* SCAN MOVEMENT */
+@keyframes scan-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 10px; }
 }
