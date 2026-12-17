@@ -67,24 +67,30 @@ const skills = [
 ];
 
 function App() {
-  const [loaded, setLoaded] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [menu, setMenu] = useState(false);
-  const [sound, setSound] = useState(false);
-  const heroRef = useRef(null);
+  
+const handlePlayMove = (e) => {
+  const stage = e.currentTarget;
+  const rect = stage.getBoundingClientRect();
 
-  useEffect(() => {
-    let value = 0;
+  const x = (e.clientX - rect.left) / rect.width;
+  const y = (e.clientY - rect.top) / rect.height;
 
-    const timer = setInterval(() => {
-      value = Math.min(100, value + 5);
-      setProgress(value);
+  stage.style.setProperty('--move-x', `${(x - 0.5) * 90}px`);
+  stage.style.setProperty('--move-y', `${(y - 0.5) * 90}px`);
+  stage.style.setProperty('--rotate-x', `${(0.5 - y) * 55}deg`);
+  stage.style.setProperty('--rotate-y', `${(x - 0.5) * 70}deg`);
+  stage.style.setProperty('--skew-x', `${(x - 0.5) * 12}deg`);
+};
 
-      if (value >= 100) {
-        clearInterval(timer);
-        setTimeout(() => setLoaded(true), 400);
-      }
-    }, 45);
+const resetPlayMove = (e) => {
+  const stage = e.currentTarget;
+
+  stage.style.setProperty('--move-x', '0px');
+  stage.style.setProperty('--move-y', '0px');
+  stage.style.setProperty('--rotate-x', '-20deg');
+  stage.style.setProperty('--rotate-y', '35deg');
+  stage.style.setProperty('--skew-x', '0deg');
+};
 
     return () => clearInterval(timer);
   }, []);
