@@ -2968,3 +2968,12 @@ h2 em {
     transition: none !important;
   }
 }
+.project-visual {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.project-card:hover .project-visual {
+  border-color: transparent !important;
+}
