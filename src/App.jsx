@@ -427,45 +427,105 @@ function App() {
           </div>
         </section>
 
-        {/* EXPERIMENTS */}
-        <section className="experiments-new section-pad" id="experiments">
-          <div className="section-label">
-            <span>03 / EXPERIMENTS</span>
-            <span>STUDIES / TESTS / CURIOSITIES</span>
-          </div>
+      
+{/* PLAYGROUND */}
+<section className="playground-new section-pad" id="experiments">
+  <div className="section-label">
+    <span>03 / CREATIVE PLAYGROUND</span>
+    <span>INTERACTION / TYPE / MOTION</span>
+  </div>
 
-          <div className="experiment-heading" data-reveal>
-            <h2>
-              BEYOND<br />
-              <em>THE FRAME.</em>
-            </h2>
-            <p>
-              Not everything needs a brief. A space for visual instincts,
-              happy accidents and ideas that refuse to sit still.
-            </p>
-          </div>
+  <div className="playground-heading" data-reveal>
+    <h2>
+      PLAY WITH<br />
+      <em>THE UNEXPECTED.</em>
+    </h2>
+    <p>
+      A digital space where interaction, typography and motion
+      come together. No rules. Just experiments.
+    </p>
+  </div>
 
-          <div className="experiment-grid">
-            {experiments.map(([number, title, image], index) => (
-              <div className={`experiment-card experiment-${index}`} key={number}>
-                <div className="experiment-image">
-                  <img src={image} alt={title} loading="lazy" />
-                  <span>{number}</span>
-                </div>
-                <div className="experiment-caption">
-                  <b>{title}</b>
-                  <span>VISUAL EXPERIMENT / 2026</span>
-                </div>
-              </div>
-            ))}
-          </div>
+  <div className="playground-grid">
 
-          <div className="experiment-note">
-            A LITTLE LESS LOGIC.<br />
-            A LITTLE MORE MAGIC. <span>✳</span>
-          </div>
-        </section>
+    {/* INTERACTIVE PLAYGROUND */}
+    <div className="play-card play-interactive">
+      <div className="play-card-label">
+        <span>01 / INTERACTION</span>
+        <span>MOVE YOUR CURSOR</span>
+      </div>
 
+      <div className="interactive-stage">
+        <div className="interactive-orb"></div>
+        <div className="interactive-cross">✳</div>
+        <h3>PLAY<br />WITH<br /><span>SPACE.</span></h3>
+        <div className="stage-coordinates">X — 001 / Y — 002</div>
+      </div>
+
+      <div className="play-card-footer">
+        <b>INTERACTIVE PLAYGROUND</b>
+        <span>CURSOR EXPERIMENT</span>
+      </div>
+    </div>
+
+    {/* TYPOGRAPHY LAB */}
+    <div className="play-card play-type">
+      <div className="play-card-label">
+        <span>02 / TYPOGRAPHY</span>
+        <span>HOVER TO DISTORT</span>
+      </div>
+
+      <div className="type-stage">
+        <span className="type-small">WORDS HAVE ENERGY</span>
+        <h3 className="kinetic-type">
+          TYPE<span>IS</span><br />ALIVE<span>!</span>
+        </h3>
+        <div className="type-bottom">
+          <span>FORM / RHYTHM / EXPRESSION</span>
+          <span>2026</span>
+        </div>
+      </div>
+
+      <div className="play-card-footer">
+        <b>TYPOGRAPHY LAB</b>
+        <span>KINETIC LETTERING</span>
+      </div>
+    </div>
+
+    {/* 3D MOTION */}
+    <div className="play-card play-motion">
+      <div className="play-card-label">
+        <span>03 / 3D MOTION</span>
+        <span>DEPTH STUDY</span>
+      </div>
+
+      <div className="motion-stage">
+        <div className="motion-orbit orbit-one"></div>
+        <div className="motion-orbit orbit-two"></div>
+        <div className="motion-object">
+          <div className="motion-face face-front"></div>
+          <div className="motion-face face-back"></div>
+          <div className="motion-face face-left"></div>
+          <div className="motion-face face-right"></div>
+          <div className="motion-face face-top"></div>
+          <div className="motion-face face-bottom"></div>
+        </div>
+        <span className="motion-caption">OBJECT / 003</span>
+      </div>
+
+      <div className="play-card-footer">
+        <b>3D MOTION EXPERIENCE</b>
+        <span>SPATIAL EXPERIMENT</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div className="playground-bottom">
+    <span>EXPERIMENT WITHOUT LIMITS.</span>
+    <span>✳</span>
+  </div>
+</section>
         {/* TOOLKIT */}
         <section className="toolkit-new section-pad" id="toolkit">
           <div className="section-label">
