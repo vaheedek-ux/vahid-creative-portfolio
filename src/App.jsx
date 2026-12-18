@@ -461,7 +461,9 @@ const resetPlayMove = (e) => {
         <span>MOVE YOUR CURSOR</span>
       </div>
 
-      <div className="interactive-stage">
+    <div className="interactive-stage"
+  onPointerMove={handlePlayMove}
+  onPointerLeave={resetPlayMove}>
         <div className="interactive-orb"></div>
         <div className="interactive-cross">✳</div>
         <h3>PLAY<br />WITH<br /><span>SPACE.</span></h3>
@@ -481,7 +483,9 @@ const resetPlayMove = (e) => {
         <span>HOVER TO DISTORT</span>
       </div>
 
-      <div className="type-stage">
+     <div className="type-stage"
+  onPointerMove={handlePlayMove}
+  onPointerLeave={resetPlayMove}>
         <span className="type-small">WORDS HAVE ENERGY</span>
         <h3 className="kinetic-type">
           TYPE<span>IS</span><br />ALIVE<span>!</span>
@@ -505,7 +509,9 @@ const resetPlayMove = (e) => {
         <span>DEPTH STUDY</span>
       </div>
 
-      <div className="motion-stage">
+     <div className="motion-stage"
+  onPointerMove={handlePlayMove}
+  onPointerLeave={resetPlayMove}>
         <div className="motion-orbit orbit-one"></div>
         <div className="motion-orbit orbit-two"></div>
         <div className="motion-object">
