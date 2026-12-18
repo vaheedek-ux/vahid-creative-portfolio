@@ -3444,3 +3444,48 @@ h2 em {
     animation: none;
   }
 }
+
+/* PLAYGROUND — REAL INTERACTION */
+
+.interactive-stage {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.interactive-orb {
+  translate: var(--move-x, 0px) var(--move-y, 0px);
+  transition: translate .12s ease-out;
+  will-change: translate;
+}
+
+.interactive-cross {
+  translate: calc(var(--move-x, 0px) * -0.3)
+             calc(var(--move-y, 0px) * -0.3);
+  transition: translate .2s ease-out;
+}
+
+.type-stage {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.kinetic-type {
+  transform: translate(var(--move-x, 0px), var(--move-y, 0px))
+             skewX(var(--skew-x, 0deg));
+  transition: transform .15s ease-out;
+  will-change: transform;
+}
+
+.motion-stage {
+  perspective: 1000px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.motion-object {
+  animation: none !important;
+  transform: rotateX(var(--rotate-x, -20deg))
+             rotateY(var(--rotate-y, 35deg));
+  transition: transform .12s ease-out;
+  transform-style: preserve-3d;
+}
