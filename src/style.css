@@ -3489,3 +3489,121 @@ h2 em {
   transition: transform .12s ease-out;
   transform-style: preserve-3d;
 }
+
+/* VAHID — CINEMATIC HERO INTERACTION */
+
+.reference-hero {
+  --hero-x: 0px;
+  --hero-y: 0px;
+  --hero-rx: 0deg;
+  --hero-ry: 0deg;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Portrait movement */
+.reference-portrait {
+  transform:
+    translate3d(
+      calc(var(--hero-x) * 0.7),
+      calc(var(--hero-y) * 0.7),
+      0
+    )
+    rotateX(var(--hero-rx))
+    rotateY(var(--hero-ry));
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+
+.reference-portrait img {
+  transition: filter .4s ease, transform .5s ease;
+  transform: scale(1.03);
+}
+
+.reference-hero:hover .reference-portrait img {
+  filter: grayscale(1) contrast(1.2) brightness(.9);
+  transform: scale(1.07);
+}
+
+/* Typography parallax */
+.reference-title {
+  transform: translate3d(
+    calc(var(--hero-x) * -0.35),
+    calc(var(--hero-y) * -0.35),
+    0
+  );
+  transition: transform .4s ease-out;
+  will-change: transform;
+}
+
+/* Intro parallax */
+.reference-intro {
+  transform: translate3d(
+    calc(var(--hero-x) * -0.2),
+    calc(var(--hero-y) * -0.2),
+    0
+  );
+  transition: transform .4s ease-out;
+}
+
+/* Background grid response */
+.reference-grid {
+  transform: translate3d(
+    calc(var(--hero-x) * .12),
+    calc(var(--hero-y) * .12),
+    0
+  );
+  transition: transform .5s ease-out;
+}
+
+/* Cinematic RGB texture */
+.reference-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: .18;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(183,255,0,.12) 4px
+  );
+  mix-blend-mode: screen;
+}
+
+/* Subtle glitch on hover */
+.reference-hero:hover .reference-portrait img {
+  animation: vahid-portrait-glitch 4s infinite;
+}
+
+@keyframes vahid-portrait-glitch {
+  0%, 91%, 100% {
+    transform: scale(1.07) translateX(0);
+  }
+  92% {
+    transform: scale(1.07) translateX(-2px);
+  }
+  94% {
+    transform: scale(1.07) translateX(2px);
+  }
+  96% {
+    transform: scale(1.07) translateX(0);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reference-portrait,
+  .reference-title,
+  .reference-intro,
+  .reference-grid {
+    transition: none !important;
+  }
+
+  .reference-hero:hover .reference-portrait img {
+    animation: none !important;
+  }
+}
