@@ -73,6 +73,28 @@ function App() {
   const [menu, setMenu] = useState(false);
   const [sound, setSound] = useState(false);
   const heroRef = useRef(null);
+    // CINEMATIC HERO MOUSE INTERACTION
+  const handleHeroMove = (e) => {
+    const hero = e.currentTarget;
+    const rect = hero.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+    hero.style.setProperty('--hero-x', `${x * 28}px`);
+    hero.style.setProperty('--hero-y', `${y * 28}px`);
+    hero.style.setProperty('--hero-rx', `${y * -3}deg`);
+    hero.style.setProperty('--hero-ry', `${x * 3}deg`);
+  };
+
+  const resetHeroMove = (e) => {
+    const hero = e.currentTarget;
+
+    hero.style.setProperty('--hero-x', '0px');
+    hero.style.setProperty('--hero-y', '0px');
+    hero.style.setProperty('--hero-rx', '0deg');
+    hero.style.setProperty('--hero-ry', '0deg');
+  };
 
   // PLAYGROUND INTERACTION
   const handlePlayMove = (e) => {
@@ -297,7 +319,13 @@ function App() {
 
       <main>
         {/* NEW CINEMATIC HERO */}
-        <section className="hero-new reference-hero" id="home" ref={heroRef}>
+       <section
+  className="hero-new reference-hero"
+  id="home"
+  ref={heroRef}
+  onPointerMove={handleHeroMove}
+  onPointerLeave={resetHeroMove}
+>
 
           <div className="reference-grid">
             <span className="grid-line grid-line-1" />
