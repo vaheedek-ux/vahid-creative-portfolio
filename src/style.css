@@ -3694,8 +3694,8 @@ h2 em {
 .cinematic-image {
   position: absolute;
   z-index: 2;
-  width: min(43vw, 510px);
-  height: 76%;
+  width: min(52vw, 620px);
+  height: 88%;
   bottom: 0;
   left: 50%;
   transform: translate(calc(-50% + var(--mx)), var(--my));
@@ -3703,6 +3703,19 @@ h2 em {
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 78%,
+    transparent 100%
+  );
 }
 
 .cinematic-image img {
@@ -3710,8 +3723,22 @@ h2 em {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: grayscale(1) contrast(1.12);
+  filter: grayscale(1) contrast(1.12) drop-shadow(0 0 35px #000);
   mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 13%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 13%,
+    black 90%,
+    transparent 100%
+  );
 }
 
 .cinematic-left,
@@ -3837,5 +3864,42 @@ h2 em {
 
   .cinematic-bottom {
     bottom: 20px;
+  }
+}
+/* PORTRAIT — SOFT EDGE + BIGGER SIZE */
+
+.reference-portrait {
+  width: min(36vw, 560px) !important;
+  height: 84% !important;
+  right: 15% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.reference-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 100%),
+    linear-gradient(to bottom, black 0%, black 76%, transparent 100%);
+
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 100%),
+    linear-gradient(to bottom, black 0%, black 76%, transparent 100%);
+
+  mask-composite: intersect;
+}
+
+@media (max-width: 600px) {
+  .reference-portrait {
+    width: 65% !important;
+    height: 48% !important;
+    right: 7% !important;
   }
 }
