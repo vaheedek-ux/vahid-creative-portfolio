@@ -319,72 +319,67 @@ function App() {
 
       <main>
         {/* NEW CINEMATIC HERO */}
-       <section
-  className="hero-new reference-hero"
+     
+<section
+  className="hero-new cinematic-hero"
   id="home"
   ref={heroRef}
   onPointerMove={handleHeroMove}
   onPointerLeave={resetHeroMove}
 >
+  <div className="cinematic-noise" />
 
-          <div className="reference-grid">
-            <span className="grid-line grid-line-1" />
-            <span className="grid-line grid-line-2" />
-            <span className="grid-line grid-line-3" />
-            <span className="grid-line grid-line-4" />
-          </div>
+  <div className="cinematic-top">
+    <span className="hero-logo">VAHID<span>.</span></span>
+    <span>INDEPENDENT CREATIVE / 2026</span>
+    <span>KERALA, INDIA</span>
+  </div>
 
-          <div className="reference-meta-left">
-            <span>01 — PORTFOLIO</span>
-            <span>2026</span>
-            <span>VAHID / INDIA</span>
-          </div>
+  <div className="cinematic-grid">
+    <span />
+    <span />
+    <span />
+  </div>
 
-          <div className="reference-intro">
-            I'm a multidisciplinary creative passionate about
-            <em> visual art </em> and
-            <strong> design.</strong> I explore ideas through
-            imagery, typography and digital experiences.
-          </div>
+  <div className="cinematic-big-name">VAHID</div>
 
-          <div className="hero-portrait-wrap reference-portrait">
-            <img
-            src="/images/hero img.png"
-              alt="Muhammed Abdul Vahid"
-            />
-            <span className="portrait-caption">
-              MUHAMMED ABDUL VAHID / 001
-            </span>
-            <span className="portrait-mark">VA®</span>
-          </div>
+  <div className="cinematic-image">
+    <img
+      src="/images/hero img.png"
+      alt="Muhammed Abdul Vahid"
+    />
+  </div>
 
-          <div className="reference-role">
-            VISUAL ARTIST / DESIGNER
-          </div>
+  <div className="cinematic-left">
+    <span className="hero-index">01 / PORTFOLIO</span>
+    <h1>
+      MUHAMMED<br />
+      ABDUL <span>VAHID*</span>
+    </h1>
+    <p>VISUAL ARTIST / GRAPHIC DESIGNER</p>
+  </div>
 
-          <div className="hero-title reference-title">
-            <span>MUHAMMED</span>
-            <span className="hero-title-second">
-              ABDUL VAHID<span className="hero-star">✳</span>
-            </span>
-          </div>
+  <div className="cinematic-right">
+    <span className="green-dot" />
+    <p>
+      CREATE.<br />
+      DESIGN.<br />
+      INSPIRE.
+    </p>
+    <div className="hero-description">
+      Multidisciplinary creative exploring
+      visual art, typography and digital experiences.
+    </div>
+  </div>
 
-          <div className="reference-bottom-left">
-            <span>KERALA, INDIA</span>
-            <span>GRAPHIC DESIGN / UI UX / VIDEO</span>
-          </div>
-
-          <div className="reference-side">
-            <span>CREATIVE PORTFOLIO</span>
-            <span>SCROLL DOWN ↓</span>
-          </div>
-
-          <button className="hero-scroll reference-scroll" onClick={() => go('about')}>
-            EXPLORE <ArrowDown size={16} />
-          </button>
-
-          <span className="reference-corner">© VAHID 2026</span>
-        </section>
+  <div className="cinematic-bottom">
+    <span>GRAPHIC DESIGN / UI UX / VIDEO</span>
+    <span>INSTAGRAM — v.a.h.i.d.i.k</span>
+    <button onClick={() => go('about')}>
+      EXPLORE <ArrowDown size={15} />
+    </button>
+  </div>
+</section>
 
 
         {/* ABOUT */}
