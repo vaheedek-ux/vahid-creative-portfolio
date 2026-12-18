@@ -349,7 +349,7 @@ function App() {
 
           <div className="hero-portrait-wrap reference-portrait">
             <img
-              src="/images/hero-portrait.png"
+            src="/images/hero img.png"
               alt="Muhammed Abdul Vahid"
             />
             <span className="portrait-caption">
