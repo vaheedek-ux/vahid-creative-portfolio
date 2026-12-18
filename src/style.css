@@ -3607,3 +3607,235 @@ h2 em {
     animation: none !important;
   }
 }
+
+/* ===== VAHID CINEMATIC HERO ===== */
+
+.cinematic-hero {
+  --mx: 0px;
+  --my: 0px;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050505;
+  color: #f2f2f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cinematic-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .09;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.cinematic-top,
+.cinematic-bottom {
+  position: absolute;
+  z-index: 8;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.cinematic-top { top: 35px; }
+.cinematic-bottom { bottom: 32px; }
+
+.hero-logo {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.hero-logo span,
+.cinematic-left h1 span {
+  color: #b7ff00;
+}
+
+.cinematic-grid {
+  position: absolute;
+  inset: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cinematic-grid span {
+  width: 1px;
+  height: 100%;
+  background: #ffffff0c;
+}
+
+.cinematic-big-name {
+  position: absolute;
+  z-index: 1;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(130px, 25vw, 350px);
+  font-weight: 900;
+  letter-spacing: -.11em;
+  white-space: nowrap;
+  color: #f2f2f0;
+  opacity: .13;
+  line-height: .8;
+}
+
+.cinematic-image {
+  position: absolute;
+  z-index: 2;
+  width: min(43vw, 510px);
+  height: 76%;
+  bottom: 0;
+  left: 50%;
+  transform: translate(calc(-50% + var(--mx)), var(--my));
+  transition: transform .18s ease-out;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cinematic-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: screen;
+}
+
+.cinematic-left,
+.cinematic-right {
+  position: absolute;
+  z-index: 6;
+  top: 42%;
+}
+
+.cinematic-left {
+  left: 8%;
+  transform: translateY(-10%);
+}
+
+.hero-index {
+  color: #b7ff00;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.cinematic-left h1 {
+  font-size: clamp(30px, 4.5vw, 65px);
+  line-height: .98;
+  letter-spacing: -.07em;
+  margin: 22px 0 16px;
+  font-weight: 900;
+}
+
+.cinematic-left > p,
+.cinematic-right p {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+}
+
+.cinematic-right {
+  right: 8%;
+  width: 150px;
+  transform: translateY(5%);
+}
+
+.green-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b7ff00;
+  box-shadow: 0 0 18px #b7ff00;
+  margin-bottom: 22px;
+}
+
+.cinematic-right p {
+  line-height: 2;
+  font-size: 14px;
+}
+
+.hero-description {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.cinematic-bottom button {
+  border: 1px solid #b7ff00;
+  color: #b7ff00;
+  background: transparent;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 10px 'DM Mono', monospace;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.cinematic-bottom button:hover {
+  background: #b7ff00;
+  color: #050505;
+}
+
+@media (max-width: 700px) {
+  .cinematic-top,
+  .cinematic-bottom {
+    left: 5%;
+    right: 5%;
+    font-size: 8px;
+  }
+
+  .cinematic-top span:nth-child(2),
+  .cinematic-bottom > span:nth-child(2) {
+    display: none;
+  }
+
+  .cinematic-image {
+    width: 90%;
+    height: 62%;
+  }
+
+  .cinematic-big-name {
+    top: 45%;
+    font-size: 35vw;
+  }
+
+  .cinematic-left {
+    top: 19%;
+    left: 6%;
+  }
+
+  .cinematic-left h1 {
+    font-size: 30px;
+  }
+
+  .cinematic-right {
+    top: auto;
+    bottom: 18%;
+    right: 6%;
+    width: 110px;
+  }
+
+  .hero-description {
+    display: none;
+  }
+
+  .cinematic-bottom {
+    bottom: 20px;
+  }
+}
