@@ -21,7 +21,7 @@ const projects = [
     type: 'PHOTOGRAPHY',
     year: '2026',
     desc: 'A visual exploration through landscape and atmosphere.',
-    img: '/images/landscape-photo.png'
+    img: '/images/land%20scape.png'
   },
   {
     n: '02',
