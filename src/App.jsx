@@ -399,7 +399,7 @@ function App() {
 
           <div className="about-layout">
             <div className="about-photo" data-reveal>
-              <img src="/images/hero-portrait.png" alt="Vahid portrait" />
+           <img src="/images/883.png" alt="Vahid portrait" />
               <span>CREATIVE PRACTICE / 001</span>
             </div>
 
