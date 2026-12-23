@@ -345,7 +345,7 @@ function App() {
 
   <div className="cinematic-image">
     <img
-      src="/images/hero img.png"
+    src="/images/883.png"
       alt="Muhammed Abdul Vahid"
     />
   </div>
